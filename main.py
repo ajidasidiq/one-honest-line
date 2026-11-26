@@ -26,6 +26,8 @@ def gate_check(text: str) -> None:
         sys.exit(f"gate failed: entry is {len(text)} characters (max 200)")
     if "\n" in text or "\r" in text:
         sys.exit("gate failed: entry must be a single line")
+    if text != text.strip():
+        sys.exit("gate failed: entry has leading or trailing whitespace")
     # Plain text only: reject control characters the gate cannot display.
     if any(ord(c) < 32 or ord(c) == 127 for c in text):
         sys.exit("gate failed: entry contains a control character")
